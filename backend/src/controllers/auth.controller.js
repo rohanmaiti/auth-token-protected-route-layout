@@ -9,11 +9,12 @@ const handle_login = async (req, res) => {
       const payload = user.toObject();
       delete payload.password;
       generateToken(payload, res);
-      return res.status(200).json(paylaod);
+      return res.status(200).json(payload);
     } else {
       res.status(400).json({ message: "User not  exists" });
     }
   } catch (error) {
+    console.log(error.message);
     res.status(500).json({ message: "Problem in login" });
   }
 };
@@ -43,7 +44,7 @@ const handle_signup = async (req, res) => {
 };
 
 const logout = (req, res) => {
-  res.clearCookie();
+  res.clearCookie('auth');
   res.status(200).json({ message: 'Logged out' })
 }
 

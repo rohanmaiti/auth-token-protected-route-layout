@@ -21,12 +21,12 @@ export const signupUser = createAsyncThunk("/auth/signup", async (data:any,  { r
   }
 });
 
-export const logoutUser = createAsyncThunk("/auth/logout", async (data:any , {rejectWithValue} ) => {
+export const logoutUser = createAsyncThunk("/auth/logout", async (_,  {rejectWithValue} ) => {
   try {
-    const res = await axiosInstance.post("/auth/v1/logout");
+    const res = await axiosInstance.post("/auth/v1/logout", _, { withCredentials: true });
     return res.data;
   } catch (error) {
-    return rejectedWithValue(error?.response?.data);
+    return rejectWithValue(error?.response?.data);
   }
 });
 
@@ -75,9 +75,10 @@ const authSlice = createSlice<any>({
     .addCase(logoutUser.pending, (state) => {
       state.loading = true;
     })
-    .addCase(logoutUser.fulfilled, (state) => {
+    .addCase(logoutUser.fulfilled, (state, action) => {
       state.loading = false;
       state.authUser = null;
+      toast.success(action.payload.message);
     })
     .addCase(logoutUser.rejected, (state, action) => {
       state.loading = false;

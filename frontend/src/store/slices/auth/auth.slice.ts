@@ -32,7 +32,7 @@ export const logoutUser = createAsyncThunk("/auth/logout", async (data:any , {re
 
 export const check = createAsyncThunk('/auth/check', async (data:any, {rejectWithValue}) => {
   try {
-      const res = await axiosInstance.get('/auth/v1/check')
+      const res = await axiosInstance.get('/auth/v1/check', { withCredentials: true });
       return res.data;
   } catch (error) {
     return rejectWithValue(error?.response?.data);
@@ -77,6 +77,7 @@ const authSlice = createSlice<any>({
     })
     .addCase(logoutUser.fulfilled, (state) => {
       state.loading = false;
+      state.authUser = null;
     })
     .addCase(logoutUser.rejected, (state, action) => {
       state.loading = false;
@@ -97,12 +98,9 @@ const authSlice = createSlice<any>({
         toast.error(action?.payload?.message);
     })
     .addCase(check.fulfilled, (state, action) => {
-        state.authUser = null;
-        toast.success(action.payload.message);
+        state.authUser = action.payload;
     })
-    .addCase(check.rejected, (state, action) => {
-
-    })
+    
   },
 });
 

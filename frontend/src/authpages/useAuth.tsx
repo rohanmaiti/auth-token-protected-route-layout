@@ -16,10 +16,10 @@ export const useAuth = () => {
   useEffect(()=> {
     if (authUser) {
       if (authUser.userType === 'user') {
-        navigate('/user/dashboard');
+        navigate('/user');
       }
       else {
-        navigate('/doctor/dashboard');
+        navigate('/doctor');
       }
     }
   }, [authUser])

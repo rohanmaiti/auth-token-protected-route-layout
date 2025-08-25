@@ -25,7 +25,6 @@ export const Loginpage = () => {
         <button onClick={handleLoginClick}>login</button>
       </div>
 
-      <Toaster/>
     </>
   );
 };

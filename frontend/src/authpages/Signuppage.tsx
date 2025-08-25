@@ -1,5 +1,6 @@
 import React from "react";
 import { useAuth } from "./useAuth";
+import { Toaster } from "react-hot-toast";
 
 export const Signuppage = () => {
   const { emailRef, passwordRef, userTypeRef, handleSingupClick, loading } =
@@ -30,6 +31,7 @@ export const Signuppage = () => {
 
         <button onClick={handleSingupClick}>sign in</button>
       </div>
+      
     </>
   );
 };

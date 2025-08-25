@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { check } from "./store/slices/auth/auth.slice";
 import { Toaster } from "react-hot-toast";
+import { CommonLayout } from "./layouts/CommonLayout";
 
 function App() {
   const dispatch = useDispatch();
@@ -18,6 +19,7 @@ function App() {
   return (
     <div className="w-screen">
       <Routes>
+        <Route path="/" element={<CommonLayout/>} />
         <Route path="/login" element={<Loginpage />} />
         <Route path="/signup" element={<Signuppage />} />
 

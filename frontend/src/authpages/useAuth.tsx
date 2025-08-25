@@ -4,6 +4,7 @@ import { loginUser } from "../store/slices/auth/auth.slice";
 import { logoutUser } from "../store/slices/auth/auth.slice";
 import { signupUser } from "../store/slices/auth/auth.slice";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 export const useAuth = () => {
   const dispatch = useDispatch(); 
@@ -30,7 +31,7 @@ export const useAuth = () => {
     const userType = userTypeRef?.current?.value;
 
     if (!email || !password || !userType) {
-      return alert("All fields are mandatory");
+      return toast("‼️ All fields are mandatory");
     }
     // call api and send the data to BE to validate
     const payload = {
@@ -51,7 +52,7 @@ export const useAuth = () => {
     const userType = userTypeRef?.current?.value;
 
     if (!email || !password || !userType) {
-      return alert("All fields are mandatory");
+      return toast("‼️ All fields are mandatory");
     }
     const payload = {
       email,
